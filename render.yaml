@@ -10,11 +10,9 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     pullRequestPreviewsEnabled: false
-    # SPA fallback — harmless for the single-page landing site, future-proof if routing is added
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    # No SPA rewrite: Swipr is a single static page with no client-side routing.
+    # A `/* -> /index.html` rewrite here intercepts /assets/* requests (CSS served as
+    # text/plain, JS 404). Add a scoped rewrite only if real client routing is introduced.
     headers:
       - path: /*
         name: X-Frame-Options
